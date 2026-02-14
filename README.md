@@ -20,5 +20,5 @@
 ## 📦 Установка и запуск
 
 1. Клонируйте репозиторий:
-git clone https://github.com/your-username/todo-vue-app.git
+git clone https://github.com/Old-new-name/To-Do-app.git
 2. Запуск через index.html
