@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app" :class="{'dark-theme': isDarkTheme}">
+        <!-- Левое меню -->
+        <div class="menu-container">
+            <button class="menu-button" @click="toggleMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Выдвижное меню -->
+            <transition name="slide">
+                <div class="side-menu" v-show="isMenuOpen">
+                    <!-- Затемнение фона -->
+                    <div class="menu-overlay" @click="closeMenu"></div>
+                    
+                    <!-- Само меню -->
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <span class="menu-title">Меню</span>
+                        </div>
+                        
+                        <div class="menu-items">
+                            <div class="menu-item" @click="navigateTo('profile')">
+                                <i class="fas fa-user"></i>
+                                <span>Профиль</span>
+                            </div>
+                            <div class="menu-item" @click="navigateTo('tasks')">
+                                <i class="fas fa-tasks"></i>
+                                <span>Задание</span>
+                            </div>
+                            <div class="menu-item" @click="navigateTo('settings')">
+                                <i class="fas fa-cog"></i>
+                                <span>Настройки</span>
+                            </div>
+                            <div class="menu-divider"></div>
+                            <div class="menu-item logout" @click="logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Выйти</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </transition>
+        </div>
+
+        <!-- Переключатель темы -->
+        <button class="theme-toggle" @click="toggleTheme">
+            <i :class="isDarkTheme ? 'fas fa-sun' : 'fas fa-moon'"></i>
+        </button>
+
+        <!-- Основное приложение To-Do -->
+        <div class="app-container">
+            <h1 class="app-title">My Tasks</h1>
+
+            <!-- Форма добавления задачи -->
+            <div class="task-input-section">
+                <input 
+                    type="text" 
+                    v-model="newTaskText" 
+                    @keyup.enter="addTask"
+                    placeholder="Type your task here..."
+                    class="task-input-field"
+                >
+                <button 
+                    @click="addTask" 
+                    :disabled="!newTaskText.trim()"
+                    class="task-add-button"
+                >
+                    + Add
+                </button>
+            </div>
+
+            <!-- Список задач или пустое состояние -->
+            <div v-if="tasks.length > 0" class="tasks-list">
+                <div 
+                    v-for="task in tasks" 
+                    :key="task.id"
+                    class="task-item"
+                >
+                    <label class="task-checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            v-model="task.completed"
+                            class="task-checkbox"
+                        >
+                        <span class="checkbox-custom"></span>
+                        <span class="task-text">{{ task.text }}</span>
+                    </label>
+                    <button 
+                        @click="deleteTask(task.id)"
+                        class="task-delete-btn"
+                    ></button>
+                </div>
+            </div>
+
+            <div v-else class="empty-state">
+                <p class="empty-state-text">
+                    Empty as my motivation on Monday 😉
+                </p>
+                <p class="empty-state-subtext">
+                    Let's start adding stuff!
+                </p>
+            </div>
+
+            <footer class="app-footer">
+                <p>© 2025</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
